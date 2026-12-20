@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.psiphontile.module">
+    <permission android:name="com.psiphontile.module.permission.CONTROL" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.psiphontile.module.permission.CONTROL"/>
+    <queries>
+        <package android:name="com.psiphon3.subscription"/>
+        <package android:name="com.psiphon3"/>
+        <intent>
+            <action android:name="android.net.VpnService"/>
+        </intent>
+    </queries>
+    <application android:allowBackup="false" android:icon="@drawable/psiphon_tile_icon" android:label="@string/app_name">
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="@string/xposed_description"/>
+        <meta-data android:name="xposedminversion" android:value="93"/>
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope"/>
+        <service android:name="com.psiphontile.module.PsiphonTileService" android:exported="true" android:icon="@drawable/psiphon_tile_icon" android:label="@string/tile_label" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+        </service>
+        <receiver android:name="com.psiphontile.module.StateReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.psiphontile.module.STATE"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

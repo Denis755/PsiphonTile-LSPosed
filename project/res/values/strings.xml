@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Psiphon Tile</string>
+    <string name="tile_label">Psiphon</string>
+    <string name="xposed_description">Плитка в шторке для быстрого включения и выключения Psiphon VPN. Включать только для Psiphon.</string>
+</resources>
